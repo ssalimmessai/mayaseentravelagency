@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UML MAYASEEN TRAVEL - Interactif Complet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            background-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Lato', sans-serif;
+            overflow: hidden;
+        }
+
+        .diagram-card {
+            width: 1100px;
+            height: 750px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .agency-brand {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #1e3a8a;
+            letter-spacing: 1px;
+        }
+
+        #uml-svg { width: 100%; height: 100%; }
+
+        .actor-text { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 14px; fill: #334155; }
+        .case-oval { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; transition: all 0.3s; }
+        .case-label { font-size: 11px; fill: #1e293b; pointer-events: none; font-weight: 500; }
+
+        .link-line { stroke: #cbd5e1; stroke-width: 1.2; fill: none; transition: all 0.3s; }
+        .include-line { stroke: #3b82f6; stroke-width: 1; stroke-dasharray: 4,3; fill: none; }
+
+        .active-admin { stroke: #1e3a8a !important; stroke-width: 2.5 !important; stroke-dasharray: 6; animation: flow 1s linear infinite; }
+        .active-client { stroke: #10b981 !important; stroke-width: 2.5 !important; stroke-dasharray: 6; animation: flow 1s linear infinite; }
+
+        @keyframes flow { to { stroke-dashoffset: -12; } }
+
+        .controls { position: absolute; bottom: 30px; right: 30px; display: flex; gap: 15px; }
+        .btn { padding: 10px 20px; border-radius: 50px; border: none; cursor: pointer; font-family: 'Poppins'; font-weight: 600; font-size: 12px; color: white; display: flex; align-items: center; gap: 8px; }
+        .btn-admin { background: #1e3a8a; }
+        .btn-client { background: #10b981; }
+    </style>
+</head>
+<body>
+
+    <div class="diagram-card">
+        <div class="header">
+            <div class="agency-brand">MAYASEEN TRAVEL</div>
+            <div style="font-size: 12px; color: #94a3b8;">Système de réservation d'une agence de voyage</div>
+        </div>
+
+        <svg id="uml-svg" viewBox="0 0 1000 700">
+            <defs>
+                <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+                    <polygon points="0 0, 8 3, 0 6" fill="#3b82f6" />
+                </marker>
+            </defs>
+
+            <!-- Frontière du système -->
+            <rect x="250" y="10" width="520" height="680" fill="none" stroke="#e2e8f0" stroke-width="2" />
+
+            <!-- ACTEURS -->
+            <g transform="translate(100, 200)">
+                <circle cx="0" cy="0" r="25" fill="#e0e7ff" stroke="#1e3a8a" stroke-width="2" />
+                <text y="45" text-anchor="middle" class="actor-text">Administrateur</text>
+            </g>
+            <g transform="translate(100, 550)">
+                <circle cx="0" cy="0" r="25" fill="#dcfce7" stroke="#10b981" stroke-width="2" />
+                <text y="45" text-anchor="middle" class="actor-text">Client</text>
+            </g>
+
+            <!-- CAS D'UTILISATION (Basé sur votre image) -->
+            <g id="cases">
+                <!-- Admin -->
+                <g transform="translate(380, 40)" class="case-group" data-role="admin"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Créer un compte</text></g>
+                <g transform="translate(380, 90)" class="case-group" data-role="admin"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Gérer les hôtels</text></g>
+                <g transform="translate(380, 140)" class="case-group" data-role="admin"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Gérer les réservations</text></g>
+                <g transform="translate(380, 190)" class="case-group" data-role="admin"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Gérer les stocks</text></g>
+                <g transform="translate(380, 240)" class="case-group" data-role="admin"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Gérer les tarifs</text></g>
+                <g transform="translate(380, 290)" class="case-group" data-role="admin"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Gérer les destinations</text></g>
+                <g transform="translate(380, 340)" class="case-group" data-role="admin"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Consulter les statistiques</text></g>
+
+                <!-- Client -->
+                <g transform="translate(380, 440)" class="case-group" data-role="client"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Consulter les offres</text></g>
+                <g transform="translate(380, 540)" class="case-group" data-role="client"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Effectuer une réservation</text></g>
+                <g transform="translate(380, 640)" class="case-group" data-role="client"><rect width="200" height="30" rx="15" class="case-oval" /><text x="100" y="19" text-anchor="middle" class="case-label">Effectuer le paiement en ligne</text></g>
+            </g>
+
+            <!-- AUTH -->
+            <g transform="translate(820, 250)">
+                <ellipse cx="60" cy="35" rx="70" ry="40" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" />
+                <text x="60" y="40" text-anchor="middle" font-weight="bold" fill="#1e3a8a" font-size="12">S'authentifier</text>
+            </g>
+
+            <g id="lines-layer"></g>
+        </svg>
+
+        <div class="controls">
+            <button class="btn btn-admin" onmouseover="activate('admin')" onmouseout="deactivate()">Mode Admin</button>
+            <button class="btn btn-client" onmouseover="activate('client')" onmouseout="deactivate()">Mode Client</button>
+        </div>
+    </div>
+
+    <script>
+        const layer = document.getElementById('lines-layer');
+        const anchors = { admin: { x: 125, y: 200 }, client: { x: 125, y: 550 }, auth: { x: 820, y: 285 } };
+
+        function init() {
+            layer.innerHTML = '';
+            document.querySelectorAll('.case-group').forEach(g => {
+                const role = g.getAttribute('data-role');
+                const transform = g.getAttribute('transform');
+                const match = transform.match(/translate\((\d+),\s*(\d+)\)/);
+                const x = parseInt(match[1]); const y = parseInt(match[2]) + 15;
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                line.setAttribute('d', `M ${anchors[role].x} ${anchors[role].y} L ${x} ${y}`);
+                line.setAttribute('class', `link-line role-${role}`);
+                layer.appendChild(line);
+
+                if(role === 'admin') {
+                    const inc = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    inc.setAttribute('d', `M ${x + 200} ${y} L ${anchors.auth.x} ${anchors.auth.y}`);
+                    inc.setAttribute('class', `include-line role-admin-inc`);
+                    inc.setAttribute('marker-end', 'url(#arrow)');
+                    layer.appendChild(inc);
+                }
+            });
+        }
+
+        function activate(r) {
+            document.querySelectorAll(`.role-${r}`).forEach(l => l.classList.add(`active-${r}`));
+            if(r === 'admin') document.querySelectorAll('.role-admin-inc').forEach(l => l.classList.add('active-admin'));
+        }
+        function deactivate() { document.querySelectorAll('.link-line, .include-line').forEach(l => l.classList.remove('active-admin', 'active-client')); }
+        init();
+    </script>
+</body>
+</html>
